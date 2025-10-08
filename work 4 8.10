@@ -1,0 +1,23 @@
+import re
+
+while True:
+    # Küsime kasutajalt sisendi
+    sisend = input("Sisesta F/N (või F/N/P) vormis: ")
+
+    # Eemaldame üleliigsed tühikud algusest ja lõpust ning asendame topeltvahed ühe tühikuga
+    normaliseeritud = re.sub(r'\s+', ' ', sisend.strip())
+
+    # Jagame sisendi osadeks (moodustame nime järgi)
+    osad = normaliseeritud.split(' ')
+
+    # Kontrollime, et osi oleks vähemalt 2
+    if len(osad) < 2:
+        print("Sisendis peab olema vähemalt kaks osa.")
+        continue
+
+    # Teeme iga osa algustähed suurteks
+    normaliseeritud = ' '.join([osa.title() for osa in osad])
+
+    # Väljund normaliseeritud nimega
+    print(f"Normaliseeritud nimi: {normaliseeritud}")
+    break
